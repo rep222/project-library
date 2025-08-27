@@ -4,7 +4,6 @@ const addForm = document.querySelector(".addForm");
 
 const cardContainer = document.querySelector(".card-container");
 const templateCard = document.querySelector(".card-template");
-
 const myLibrary = JSON.parse(sessionStorage.getItem("library")) || [];
 
 if (!Array.isArray(myLibrary) || !myLibrary.lenght) {
@@ -24,17 +23,30 @@ function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read, id);
 
     myLibrary.push(book);
-    const card = templateCard.content.cloneNode(true);
 
+    const card = templateCard.content.cloneNode(true);
+    card.querySelector(".card").setAttribute("data-id", book.id);
     card.querySelector(".title").textContent = book.title;
     card.querySelector(".author").textContent = book.author;
-    card.querySelector(".pages").textContent = book.pages;
-    card.querySelector(".status").textContent = book.read
-        ? "✅ Read"
-        : "❌ Not read";
+    card.querySelector(".pages").textContent = `Number of pages: ${book.pages}`;
+    const statusEl = card.querySelector(".status");
+    if (book.read) {
+        statusEl.classList.add("active");
+    } else {
+        statusEl.classList.remove("active");
+    }
+    const deleteBtn = card.querySelector(".deleteBtn");
+    deleteBtn.addEventListener("click", function (e) {
+        const card = e.currentTarget.closest(".card");
+        const id = card.dataset.id;
+        const index = myLibrary.findIndex((book) => book.id === id);
+        if (index !== -1) {
+            myLibrary.splice(index, 1);
+        }
+        card.remove();
+    });
     cardContainer.appendChild(card);
-    sessionStorage.setItem("library", JSON.stringify(myLibrary));
-    //displayBooks(myLibrary);
+    //sessionStorage.setItem("library", JSON.stringify(myLibrary));
 }
 
 function displayBooks(array) {
@@ -51,7 +63,7 @@ function displayBooks(array) {
             : "❌ Not read";
         cardContainer.appendChild(card);
     });
-    sessionStorage.setItem("library", JSON.stringify(myLibrary));
+    //sessionStorage.setItem("library", JSON.stringify(myLibrary));
 }
 
 addBtn.addEventListener("click", function () {

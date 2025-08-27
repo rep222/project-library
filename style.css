@@ -104,3 +104,6 @@ footer > p {
 .hidden {
     display: none;
 }
+.active {
+    background-color: green;
+}
