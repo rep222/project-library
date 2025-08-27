@@ -4,6 +4,7 @@ const addForm = document.querySelector(".addForm");
 
 const cardContainer = document.querySelector(".card-container");
 const templateCard = document.querySelector(".card-template");
+
 const myLibrary = JSON.parse(sessionStorage.getItem("library")) || [];
 
 if (!Array.isArray(myLibrary) || !myLibrary.lenght) {
@@ -23,8 +24,17 @@ function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read, id);
 
     myLibrary.push(book);
-    console.log(myLibrary);
-    displayBooks(myLibrary);
+    const card = templateCard.content.cloneNode(true);
+
+    card.querySelector(".title").textContent = book.title;
+    card.querySelector(".author").textContent = book.author;
+    card.querySelector(".pages").textContent = book.pages;
+    card.querySelector(".status").textContent = book.read
+        ? "✅ Read"
+        : "❌ Not read";
+    cardContainer.appendChild(card);
+    sessionStorage.setItem("library", JSON.stringify(myLibrary));
+    //displayBooks(myLibrary);
 }
 
 function displayBooks(array) {
