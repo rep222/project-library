@@ -26,6 +26,9 @@ ol, ul {
     height: 100vh;
     justify-content: center;
 }
+main {
+    background-color: var(--bg-color);
+}
 
 header, footer {
     display: grid;
@@ -37,11 +40,67 @@ header, footer {
     background-color: var(--header-bg-color);
     color: #ffff;
 }
+aside {
+    justify-items: center;
+    background-color: var(--bg-color);
+    font-size: 1.2rem;
+}
+aside button {
+    background-color: #1E3A5F;
+    color: #ffff;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.8rem 2rem;
+    margin: 1rem;
+    border-radius: 1rem;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.459);
+    cursor: pointer;
 
+}
+aside form {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    background-color: var(--accent-color);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.459);
+}
+aside form .inputs-group {
+    display: grid;
+    gap: 1rem;
+}
+.inputs-group input {
+    border-radius: 10px;
+    padding: 0.5rem 5rem;
+}
+.read-group {
+    background-color: var(--header-bg-color);
+    height: 1rem;
+    margin: 1rem;
+    border-radius: 10px;
+    color: #ffff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1.5rem;
+    font-size: 1.4rem;
+}
+.read-group input{
+    width: 25px;
+    height: 20px;
+}
+aside form .buttons-group .cancelBtn{
+    background-color: rgba(148, 0, 0, 0.897);
+}
 header > .iconify {
     height: 50px;
     width: 50px;
 }
 footer > p {
     font-size: 1.5rem;
+}
+
+.hidden {
+    display: none;
 }

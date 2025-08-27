@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Library</title>
     <link rel="stylesheet" href="style.css">
-    <script src="srcipt.js"></script>
+    <script src="./script.js" defer></script>
     <script src="//code.iconify.design/1/1.0.6/iconify.min.js"></script>
 </head>
 <body>
     <div class="wrapper">
         <header class="header">
             <i class="iconify" data-icon="mdi-book-open-page-variant-outline"></i>
-            <h1 class="logo">Welcome to my Library!</h1>
+            <h1 class="logo">Rep's Library!</h1>
         </header>
         <main>
             <div class="card-container">
@@ -23,8 +23,24 @@
         </main>
         <aside>
             <div class="buttons-container">
-                Button
+                <button type="button" class="addBtn">Add book</button>
             </div>
+            <form class="hidden addForm">
+                <div class="inputs-group">
+                    <input type="text" id="title" required placeholder="Title">
+                    <input type="text" id="author" required placeholder="Author">
+                    <input type="number" id="pages" min="1" required placeholder="Number of pages">
+                </div>
+                <div class="read-group">
+                    <label for="read">Read </label>
+                    <input type="checkbox" id="read">
+                </div>
+                <div class="buttons-group">
+                    <button type="submit">Submit</button>
+                    <button type="button" class="cancelBtn">Cancel</button>
+                </div>
+
+            </form>
         </aside>
         <footer>
             <p>2025 &copy; Rep222 </p>
