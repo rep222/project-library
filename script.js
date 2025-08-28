@@ -4,7 +4,7 @@ const addForm = document.querySelector(".addForm");
 
 const cardContainer = document.querySelector(".card-container");
 const templateCard = document.querySelector(".card-template");
-const myLibrary = JSON.parse(sessionStorage.getItem("library")) || [];
+const myLibrary = [];
 
 if (!Array.isArray(myLibrary) || !myLibrary.lenght) {
     displayBooks(myLibrary);
@@ -19,6 +19,7 @@ function Book(title, author, pages, read, id) {
 }
 
 function addBookToLibrary(title, author, pages, read) {
+    //create a book and push it to array
     const id = crypto.randomUUID();
     const book = new Book(title, author, pages, read, id);
 
@@ -35,23 +36,13 @@ function addBookToLibrary(title, author, pages, read) {
     } else {
         statusEl.classList.remove("active");
     }
-    const deleteBtn = card.querySelector(".deleteBtn");
-    deleteBtn.addEventListener("click", function (e) {
-        const card = e.currentTarget.closest(".card");
-        const id = card.dataset.id;
-        const index = myLibrary.findIndex((book) => book.id === id);
-        if (index !== -1) {
-            myLibrary.splice(index, 1);
-        }
-        card.remove();
-    });
     cardContainer.appendChild(card);
     //sessionStorage.setItem("library", JSON.stringify(myLibrary));
 }
 
 function displayBooks(array) {
-    cardContainer.innerHTML = ""; //not sure if this is the best way
-
+    //empty the current container, loop trough each book and display it
+    cardContainer.innerHTML = "";
     array.map((book) => {
         const card = templateCard.content.cloneNode(true);
 
@@ -77,6 +68,8 @@ cancelBtn.addEventListener("click", function () {
 
 addForm.addEventListener("submit", function (e) {
     e.preventDefault();
+    //submit form, pass the values to function that creates book and adds it to library
+    //reset and hide the form after
     const title = document.querySelector("#title").value;
     const author = document.querySelector("#author").value;
     const pages = document.querySelector("#pages").value;
@@ -85,4 +78,22 @@ addForm.addEventListener("submit", function (e) {
     addBookToLibrary(title, author, pages, read);
     addForm.reset();
     addForm.classList.add("hidden");
+});
+
+cardContainer.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    const index = myLibrary.findIndex((book) => book.id === card.dataset.id);
+    if (e.target.closest("button.deleteBtn")) {
+        if (index !== -1) {
+            myLibrary.splice(index, 1);
+        }
+        card.remove();
+        return;
+    }
+    if (e.target.closest("button.status")) {
+        const btn = e.target.closest("button.status");
+        btn.classList.toggle("active");
+        myLibrary[index].read = !myLibrary[index].read;
+        return;
+    }
 });
